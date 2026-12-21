@@ -132,6 +132,33 @@
                         <span>PDF, DOCX &amp; TXT Supported</span>
                     </div>
                 </div>
+
+                <!-- 3D FLOATING LASER RESUME SCANNER PREVIEW -->
+                <div class="hero-3d-stage no-print" aria-hidden="true">
+                    <div class="hero-3d-card tilt-3d">
+                        <div class="hero-laser-beam"></div>
+                        <div class="hero-doc-header">
+                            <div class="hero-doc-avatar">ARP</div>
+                            <div class="hero-doc-meta">
+                                <span class="hero-doc-name">Akash Raj Pandit — Full Stack Engineer</span>
+                                <span class="hero-doc-sub">ATS Parsing &bull; 3D Semantic Scan Active</span>
+                            </div>
+                            <span class="hero-doc-score">88% MATCH</span>
+                        </div>
+                        <div class="hero-doc-lines">
+                            <div class="hero-line w-85"></div>
+                            <div class="hero-line w-70"></div>
+                            <div class="hero-line w-92"></div>
+                        </div>
+                        <div class="hero-floating-chips">
+                            <span class="float-chip chip-match">&#10003; React.js</span>
+                            <span class="float-chip chip-match">&#10003; Node.js</span>
+                            <span class="float-chip chip-match">&#10003; Docker</span>
+                            <span class="float-chip chip-verb">Architected +45%</span>
+                            <span class="float-chip chip-miss">+ Kubernetes</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -331,11 +358,37 @@
                                 </div>
 
                                 <div class="sample-dropdown-wrap">
-                                    <select id="sampleJobSelect" class="form-select-sm" onchange="loadSelectedSampleJob(this.value)">
-                                        <option value="">⚡ Load Sample Role...</option>
-                                        <option value="fullstack">Full Stack Engineer</option>
-                                        <option value="datascience">Data Scientist / AI</option>
-                                        <option value="productmanager">Product Manager</option>
+                                    <select id="sampleJobSelect" class="form-select-sm" onchange="loadSelectedSampleJob(this.value)" aria-label="Load Sample Company or IT Role">
+                                        <option value="">⚡ Load Sample Role / Company...</option>
+                                        <optgroup label="🏢 Top IT & Tech Companies">
+                                            <option value="tcs">TCS — Assistant System Engineer / Java</option>
+                                            <option value="infosys">Infosys — Systems Engineer (Full Stack)</option>
+                                            <option value="wipro">Wipro — Project Engineer (Cloud & DevOps)</option>
+                                            <option value="accenture">Accenture — App Development Analyst</option>
+                                            <option value="cognizant">Cognizant — Programmer Analyst (Java)</option>
+                                            <option value="hcltech">HCLTech — Software Engineer (.NET / React)</option>
+                                            <option value="google">Google — Software Engineer (Backend)</option>
+                                            <option value="microsoft">Microsoft — Software Engineer (Azure & AI)</option>
+                                            <option value="amazon">Amazon — SDE-1 (Backend & AWS)</option>
+                                            <option value="flipkart">Flipkart — SDE (Frontend / Full Stack)</option>
+                                            <option value="zoho">Zoho — Software Developer (Java / Web)</option>
+                                        </optgroup>
+                                        <optgroup label="💻 IT Sector Roles">
+                                            <option value="fullstack">Full Stack Engineer</option>
+                                            <option value="frontend">Frontend Developer (React / TS)</option>
+                                            <option value="backend">Backend Engineer (Node.js / Java)</option>
+                                            <option value="javafullstack">Java Full Stack Developer</option>
+                                            <option value="pythondev">Python Backend (Django / FastAPI)</option>
+                                            <option value="devops">DevOps & Cloud Engineer (AWS / K8s)</option>
+                                            <option value="datascience">Data Scientist / AI & ML</option>
+                                            <option value="dataanalyst">Data Analyst (SQL / Power BI)</option>
+                                            <option value="qaengineer">QA & Automation Engineer (SDET)</option>
+                                            <option value="cybersecurity">Cybersecurity Analyst</option>
+                                            <option value="mobiledev">Mobile Developer (React Native / Flutter)</option>
+                                            <option value="uiux">UI/UX Designer & Frontend</option>
+                                            <option value="sysadmin">System Admin / IT Infrastructure</option>
+                                            <option value="productmanager">Product Manager (SaaS)</option>
+                                        </optgroup>
                                     </select>
                                 </div>
                             </div>
@@ -366,6 +419,15 @@
 
                         <div class="footer-right">
                             <button type="button" class="btn btn-secondary" onclick="clearAll(true)">Clear All</button>
+                            <button type="button" class="btn btn-outline-accent" id="compareCompaniesBtn" onclick="compareAllCompanies()">
+                                <svg class="btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg>
+                                <span>Compare All Companies</span>
+                            </button>
                             <button type="button" class="btn btn-primary" id="analyzeBtn" onclick="analyzeResume()">
                                 <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
@@ -423,7 +485,7 @@
                 <!-- OVERVIEW ROW: GAUGE + STATS -->
                 <div class="dashboard-overview-grid">
                     <!-- CIRCULAR SCORE CARD -->
-                    <div class="card score-hero-card">
+                    <div class="card score-hero-card tilt-3d">
                         <div class="score-ring-wrap">
                             <svg class="score-svg" viewBox="0 0 160 160">
                                 <circle class="score-circle-bg" cx="80" cy="80" r="66" stroke-width="12"></circle>
@@ -443,7 +505,7 @@
 
                     <!-- 4 KEY METRICS TILES -->
                     <div class="metrics-grid">
-                        <div class="card metric-tile">
+                        <div class="card metric-tile tilt-3d">
                             <div class="metric-icon-wrap success">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -456,7 +518,7 @@
                             <p class="metric-hint">Identified in your resume</p>
                         </div>
 
-                        <div class="card metric-tile">
+                        <div class="card metric-tile tilt-3d">
                             <div class="metric-icon-wrap warning">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <circle cx="12" cy="12" r="10"></circle>
@@ -471,7 +533,7 @@
                             <p class="metric-hint">Found in job description</p>
                         </div>
 
-                        <div class="card metric-tile">
+                        <div class="card metric-tile tilt-3d">
                             <div class="metric-icon-wrap primary">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -486,7 +548,7 @@
                             <p class="metric-hint" id="sectionHealthHint">Standard structure</p>
                         </div>
 
-                        <div class="card metric-tile">
+                        <div class="card metric-tile tilt-3d">
                             <div class="metric-icon-wrap violet">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
@@ -497,6 +559,53 @@
                                 <span class="metric-label">Impact Verbs &amp; Metrics</span>
                             </div>
                             <p class="metric-hint" id="actionVerbHint">Strong accomplishments</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VISUAL SCORE WATERFALL & BREAKDOWN -->
+                <div class="card dashboard-card">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="feature-pill">SCORE WATERFALL</span>
+                            <h3 class="card-title">How Your ATS Score Was Calculated</h3>
+                            <p class="card-desc">Visual 100-point breakdown across all 4 weighted scoring pillars so you see exact points earned vs remaining.</p>
+                        </div>
+                        <div class="waterfall-total-pill" id="waterfallTotalPill">0 / 100 pts</div>
+                    </div>
+
+                    <div class="waterfall-stacked-bar" id="waterfallStackedBar"></div>
+                    <div class="waterfall-pillars-grid" id="waterfallPillarsGrid"></div>
+                </div>
+
+                <!-- INTERACTIVE 3D SKILL GALAXY -->
+                <div class="card dashboard-card no-print">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="feature-pill">3D INTERACTIVE VISUALIZATION</span>
+                            <h3 class="card-title">3D Skill Galaxy &amp; Keyword Orbit</h3>
+                            <p class="card-desc">Drag to rotate 360&deg;, scroll to zoom, and hover over orbiting nodes to inspect matched vs missing job skills in 3D space.</p>
+                        </div>
+
+                        <div class="card-actions-row">
+                            <div class="segmented-control-sm" role="tablist">
+                                <button type="button" class="segment-btn-sm active" id="btnGalaxyAll" onclick="setGalaxyFilter('all')">All</button>
+                                <button type="button" class="segment-btn-sm" id="btnGalaxyMatched" onclick="setGalaxyFilter('matched')">Matched</button>
+                                <button type="button" class="segment-btn-sm" id="btnGalaxyMissing" onclick="setGalaxyFilter('missing')">Missing</button>
+                            </div>
+                            <button type="button" class="btn btn-outline-xs" id="btnGalaxySpin" onclick="toggleGalaxySpin()">Pause Spin</button>
+                            <button type="button" class="btn btn-outline-xs" onclick="resetGalaxyCamera()">Reset 3D</button>
+                        </div>
+                    </div>
+
+                    <div class="galaxy-stage-wrap">
+                        <canvas id="skillGalaxyCanvas" aria-label="Interactive 3D Skill Galaxy"></canvas>
+                        <div class="galaxy-tooltip" id="galaxyTooltip" style="display: none;"></div>
+                        <div class="galaxy-hud-legend">
+                            <span><i class="hud-dot core"></i> ATS Core</span>
+                            <span><i class="hud-dot match"></i> Matched Skill</span>
+                            <span><i class="hud-dot miss"></i> Missing Skill</span>
+                            <span class="hud-hint">Drag to rotate &bull; Scroll to zoom</span>
                         </div>
                     </div>
                 </div>
@@ -608,6 +717,194 @@
                     </div>
                 </div>
 
+                <!-- FEATURE #4: 5-AXIS SKILL RADAR CHART -->
+                <div class="card dashboard-card">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="feature-pill">VISUAL ANALYTICS</span>
+                            <h3 class="card-title">5-Axis Competency Radar</h3>
+                            <p class="card-desc">Multi-dimensional breakdown of your resume across Tech Stack, Cloud &amp; Tools, Domain Fit, Structure, and Impact.</p>
+                        </div>
+                    </div>
+
+                    <div class="radar-layout-grid">
+                        <div class="radar-svg-wrap" id="radarChartContainer">
+                            <!-- SVG Radar Chart populated dynamically -->
+                        </div>
+                        <div class="radar-pillars-list" id="radarMetricsList">
+                            <!-- 5-axis metric bars populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEATURE #2: ATS X-RAY RESUME HIGHLIGHTER -->
+                <div class="card dashboard-card">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="feature-pill">RECRUITER &amp; PARSER VIEW</span>
+                            <h3 class="card-title">ATS X-Ray Resume Highlighter</h3>
+                            <p class="card-desc">See exactly how automated ATS scanners parse and highlight keywords, action verbs, and metrics inside your resume.</p>
+                        </div>
+
+                        <div class="card-actions-row no-print">
+                            <div class="segmented-control-sm" role="tablist">
+                                <button type="button" class="segment-btn-sm active" id="btnXrayAll" onclick="setXrayFilter('all')">All Highlights</button>
+                                <button type="button" class="segment-btn-sm" id="btnXrayKeywords" onclick="setXrayFilter('keywords')">Keywords Only</button>
+                                <button type="button" class="segment-btn-sm" id="btnXrayImpact" onclick="setXrayFilter('impact')">Verbs &amp; Metrics</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="xray-legend">
+                        <span class="xray-legend-item"><span class="xray-swatch kw"></span> Matched JD Keywords (<strong id="xrayKwCount">0</strong>)</span>
+                        <span class="xray-legend-item"><span class="xray-swatch verb"></span> Action Verbs (<strong id="xrayVerbCount">0</strong>)</span>
+                        <span class="xray-legend-item"><span class="xray-swatch metric"></span> Quantifiable Metrics (<strong id="xrayMetricCount">0</strong>)</span>
+                    </div>
+
+                    <pre class="xray-resume-box" id="xrayResumeContent"></pre>
+                </div>
+
+                <!-- FEATURE #3: INTERACTIVE WHAT-IF SCORE SIMULATOR & STAR BULLET BUILDER -->
+                <div class="card dashboard-card no-print">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="feature-pill">LIVE SANDBOX</span>
+                            <h3 class="card-title">Interactive &ldquo;What-If&rdquo; Score Simulator &amp; STAR Bullet Builder</h3>
+                            <p class="card-desc">Click any missing skill to generate a STAR-method bullet, insert it into the sandbox, and watch your ATS score update live.</p>
+                        </div>
+
+                        <div class="sim-score-bar">
+                            <div class="sim-score-pill baseline">
+                                <span>Original</span>
+                                <strong id="simBaselineScore">0%</strong>
+                            </div>
+                            <span class="sim-arrow">&rarr;</span>
+                            <div class="sim-score-pill simulated" id="simSimulatedPill">
+                                <span>Simulated</span>
+                                <strong id="simCurrentScore">0%</strong>
+                            </div>
+                            <span class="sim-delta-badge neutral" id="simDeltaBadge">+0%</span>
+                            <button type="button" class="btn btn-outline-xs" onclick="resetSimulator()">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="sim-builder-grid">
+                        <div class="sim-left-col">
+                            <div class="sim-sub-label">1. Pick a Missing Keyword to Generate STAR Bullet:</div>
+                            <div class="sim-missing-chips" id="simulatorMissingChips"></div>
+
+                            <div class="sim-bullet-card" id="simBulletPreviewCard">
+                                <div class="sim-bullet-header">
+                                    <span id="simSelectedSkillLabel">Select a missing skill above</span>
+                                    <div class="sim-bullet-btns">
+                                        <button type="button" class="btn btn-outline-xs" id="btnCopyStarBullet" onclick="copyGeneratedBullet()" disabled>Copy</button>
+                                        <button type="button" class="btn btn-primary-xs" id="btnInsertStarBullet" onclick="insertBulletIntoSimulator()" disabled>+ Insert into Resume</button>
+                                    </div>
+                                </div>
+                                <p class="sim-bullet-text" id="simGeneratedBulletText">Click any missing skill chip to auto-generate an ATS-friendly STAR bullet point with quantifiable impact.</p>
+                            </div>
+                        </div>
+
+                        <div class="sim-right-col">
+                            <div class="sim-sub-label-row">
+                                <span class="sim-sub-label">2. Live Editable Resume Sandbox:</span>
+                                <span class="sim-matched-live" id="simMatchedLive">0 / 0 keywords matched</span>
+                            </div>
+                            <textarea id="simulatorResumeInput" class="sim-textarea" oninput="runSimulatorUpdate()" placeholder="Your resume text loads here for live simulation..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEATURE #7: AUTO-TAILORED COMPANY RESUME GENERATOR -->
+                <div class="card dashboard-card" id="companyResumeBuilderCard">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="feature-pill">COMPANY-BEST RESUME GENERATOR</span>
+                            <h3 class="card-title">Auto-Tailored Company Resume &amp; Gap Blueprint</h3>
+                            <p class="card-desc">Switch any company below to generate the ideal ATS-optimized resume for that role—highlighting exact missing skills to complete.</p>
+                        </div>
+
+                        <div class="sim-score-bar no-print">
+                            <div class="sim-score-pill baseline">
+                                <span>Current</span>
+                                <strong id="tailoredBeforeScore">0%</strong>
+                            </div>
+                            <span class="sim-arrow">&rarr;</span>
+                            <div class="sim-score-pill simulated">
+                                <span>Company-Best</span>
+                                <strong id="tailoredAfterScore">0%</strong>
+                            </div>
+                            <span class="sim-delta-badge positive" id="tailoredDeltaBadge">+0% ATS Boost</span>
+                        </div>
+                    </div>
+
+                    <div class="tr-company-bar no-print">
+                        <span class="tr-bar-label">Switch Target Company:</span>
+                        <div class="tr-company-chips" id="companyQuickSwitcher"></div>
+                    </div>
+
+                    <div class="tr-gaps-box">
+                        <div class="tr-gaps-header">
+                            <span class="tr-gaps-title">Missing Skills to Cover for This Company:</span>
+                            <span class="tr-target-badge" id="tailoredTargetBadge">Target Role</span>
+                        </div>
+                        <div class="tr-gaps-chips" id="tailoredGapsContainer"></div>
+                        <p class="tr-ethics-note">Only keep skills &amp; bullet points in your final resume that you genuinely know or practice before applying.</p>
+                    </div>
+
+                    <div class="tr-preview-toolbar no-print">
+                        <div class="segmented-control-sm" role="tablist">
+                            <button type="button" class="segment-btn-sm active" id="btnTailoredHighlighted" onclick="setTailoredViewMode('highlighted')">Highlighted Upgrades</button>
+                            <button type="button" class="segment-btn-sm" id="btnTailoredClean" onclick="setTailoredViewMode('clean')">Clean Final Text</button>
+                        </div>
+                        <div class="tr-export-actions">
+                            <button type="button" class="btn btn-outline-xs" onclick="applyTailoredToSimulator()">Test in Simulator</button>
+                            <button type="button" class="btn btn-outline-xs" onclick="copyTailoredResume()">Copy Resume</button>
+                            <button type="button" class="btn btn-outline-xs" onclick="downloadTailoredResumeTxt()">Download .txt</button>
+                            <button type="button" class="btn btn-primary-xs" onclick="downloadTailoredResumeDoc()">Download Word (.doc)</button>
+                        </div>
+                    </div>
+
+                    <div class="tr-preview-container" id="tailoredResumePreview"></div>
+                </div>
+
+                <!-- FEATURE #6: GAP-BASED MOCK INTERVIEW & CROSS-QUESTION GENERATOR -->
+                <div class="card dashboard-card" id="interviewPrepSectionCard">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="feature-pill">VIVA &amp; INTERVIEW READINESS</span>
+                            <h3 class="card-title">Gap-Based Mock Interview &amp; Cross-Question Generator</h3>
+                            <p class="card-desc">Personalized defense questions for missing JD skills and technical cross-questions built directly from your resume claims.</p>
+                        </div>
+                        <div class="card-actions-row no-print">
+                            <button type="button" class="btn btn-outline-xs" onclick="copyInterviewPrepKit()">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                Copy Prep Kit
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="interview-toolbar no-print">
+                        <div class="segmented-control-sm" role="tablist">
+                            <button type="button" class="segment-btn-sm active" id="btnInterviewAll" onclick="setInterviewFilter('all')">All (<span id="countIntAll">0</span>)</button>
+                            <button type="button" class="segment-btn-sm" id="btnInterviewGap" onclick="setInterviewFilter('gap')">Skill Gaps (<span id="countIntGap">0</span>)</button>
+                            <button type="button" class="segment-btn-sm" id="btnInterviewClaim" onclick="setInterviewFilter('claim')">Resume Claims (<span id="countIntClaim">0</span>)</button>
+                            <button type="button" class="segment-btn-sm" id="btnInterviewRole" onclick="setInterviewFilter('role')">Role &amp; Viva (<span id="countIntRole">0</span>)</button>
+                        </div>
+                        <div class="interview-readiness-meter">
+                            <span id="interviewReadinessText">0 / 0 Practiced (0%)</span>
+                            <div class="readiness-track">
+                                <div class="readiness-fill" id="interviewReadinessFill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="interview-questions-list" id="interviewQuestionsList"></div>
+                </div>
+
                 <!-- TRANSPARENCY & DISCLAIMER CARD -->
                 <div class="card scoring-disclaimer-card">
                     <div class="disclaimer-header">
@@ -624,6 +921,33 @@
                     <p class="disclaimer-sub">
                         <em>Important Notice:</em> This score is an automated algorithmic approximation designed to assist your job application preparation. Real corporate ATS systems (e.g. Workday, Greenhouse, Taleo) employ varied proprietary parsing filters, and individual human recruiters evaluate candidates with qualitative judgment. This tool does not guarantee interview shortlisting.
                     </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURE #1: BEST-FIT COMPANY MATCHER (MULTI-COMPANY LEADERBOARD) -->
+        <section class="results-section company-match-section" id="companyMatchSection" style="display: none;">
+            <div class="section-container">
+                <div class="card dashboard-card">
+                    <div class="card-header-row">
+                        <div>
+                            <span class="feature-pill">PLACEMENT MATCHER</span>
+                            <h3 class="card-title">Best-Fit IT &amp; Tech Company Leaderboard</h3>
+                            <p class="card-desc" id="companyMatchSubtitle">Your resume ranked against all 11 pre-loaded top IT &amp; Tech company job descriptions.</p>
+                        </div>
+                        <button type="button" class="btn btn-outline-xs no-print" onclick="compareAllCompanies(true)">Refresh Ranking</button>
+                    </div>
+
+                    <div class="company-chart-card">
+                        <div class="company-chart-title">Company Match Score Comparison Graph</div>
+                        <div class="company-bar-chart" id="companyBarChartContainer">
+                            <!-- Animated horizontal bars populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="company-leaderboard-grid" id="companyLeaderboardContainer">
+                        <!-- Populated dynamically -->
+                    </div>
                 </div>
             </div>
         </section>
